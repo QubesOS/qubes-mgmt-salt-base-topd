@@ -720,7 +720,7 @@ class TopUtils(PathUtils):
             tops = self.enabled(paths=paths, saltenv=saltenv, view='raw')
 
             for topinfo in tops:
-                if os.path.exists(topinfo.abspath):
+                if os.path.lexists(topinfo.abspath):
                     os.remove(topinfo.abspath)
                     results['disabled'].append(topinfo.toppath)
 
